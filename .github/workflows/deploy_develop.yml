@@ -83,7 +83,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v5
         with:
-          node-version: '22.22.0'
+          node-version: "22.22.0"
           package-manager-cache: false
 
       - name: Setup pnpm
@@ -111,7 +111,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v5
         with:
-          node-version: '22.22.0'
+          node-version: "22.22.0"
           package-manager-cache: false
 
       - name: Setup pnpm
@@ -152,7 +152,7 @@ jobs:
           echo NUXT_PUBLIC_SITE_NAME=${{ secrets.PUBLIC_SITE_NAME }} >> .env
           echo NUXT_PUBLIC_SITE_DESCRIPTION=${{ secrets.PUBLIC_SITE_DESCRIPTION }} >> .env
           echo NUXT_PUBLIC_SITE_ENV=${{ secrets.PUBLIC_SITE_ENV_DEV }} >> .env
-          echo NUXT_PUBLIC_SITE_INDEXABLE=${{ secrets.PUBLIC_SITE_INDEXABLE_DEV }} >> .env
+          echo NUXT_PUBLIC_SITE_INDEXABLE=false >> .env
           echo NUXT_PUBLIC_SITE_DEFAULT_LOCALE=${{ secrets.PUBLIC_SITE_DEFAULT_LOCALE }} >> .env
           echo NUXT_PUBLIC_SITE_TRAILING_SLASH=${{ secrets.PUBLIC_SITE_TRAILING_SLASH }} >> .env
           echo NUXT_PUBLIC_VERSION_APP=v${{ steps.app_version.outputs.version_app }}-dev >> .env
@@ -160,15 +160,23 @@ jobs:
       - name: Nuxt Generate
         run: pnpm run generate
 
-      - name: Create robots.txt for development
-        run: 'echo -e "User-agent: *\nDisallow: /" > .output/public/robots.txt'
+      - name: Prevent development indexing
+        run: |
+          printf 'User-agent: *\nAllow: /\n' > .output/public/robots.txt
+          printf '/*\n  X-Robots-Tag: noindex, nofollow\n' > .output/public/_headers
 
-      - name: FTP Deploy
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          local-dir: .output/public/
-          server-dir: ${{ secrets.FTP_DIR_DEVELOP }}
-          dangerous-clean-slate: true
+      - name: Check development branch has not advanced
+        shell: bash
+        run: |
+          CURRENT=$(git rev-parse HEAD)
+          REMOTE=$(git ls-remote origin refs/heads/develop | cut -f1)
+          if [ -z "$REMOTE" ] || [ "$CURRENT" != "$REMOTE" ]; then
+            echo "Development branch changed during the build; refusing to deploy an outdated version."
+            exit 1
+          fi
+
+      - name: Deploy to Netlify
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID_DEVELOP }}
+        run: npx --yes netlify-cli@27.23.0 deploy --no-build --prod --dir=.output/public

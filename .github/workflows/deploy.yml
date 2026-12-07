@@ -103,7 +103,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v5
         with:
-          node-version: '22.22.0'
+          node-version: "22.22.0"
           package-manager-cache: false
 
       - name: Setup pnpm
@@ -147,7 +147,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v5
         with:
-          node-version: '22.22.0'
+          node-version: "22.22.0"
           package-manager-cache: false
 
       - name: Setup pnpm
@@ -228,7 +228,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v5
         with:
-          node-version: '22.22.0'
+          node-version: "22.22.0"
           package-manager-cache: false
 
       - name: Setup pnpm
@@ -281,12 +281,18 @@ jobs:
       - name: Nuxt Generate
         run: pnpm run generate
 
-      - name: FTP Deploy
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          local-dir: .output/public/
-          server-dir: ${{ secrets.FTP_DIR }}
-          dangerous-clean-slate: true
+      - name: Check production branch has not advanced
+        shell: bash
+        run: |
+          CURRENT=$(git rev-parse HEAD)
+          REMOTE=$(git ls-remote origin refs/heads/main | cut -f1)
+          if [ -z "$REMOTE" ] || [ "$CURRENT" != "$REMOTE" ]; then
+            echo "Production branch changed during the build; refusing to deploy an outdated version."
+            exit 1
+          fi
+
+      - name: Deploy to Netlify
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID_PRODUCTION }}
+        run: npx --yes netlify-cli@27.23.0 deploy --no-build --prod --dir=.output/public

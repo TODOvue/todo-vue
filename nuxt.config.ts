@@ -124,7 +124,7 @@ export default defineNuxtConfig({
     description: process.env.NUXT_PUBLIC_SITE_DESCRIPTION,
     defaultLocale: process.env.NUXT_PUBLIC_SITE_DEFAULT_LOCALE,
     trailingSlash: process.env.NUXT_PUBLIC_SITE_TRAILING_SLASH === 'true',
-    indexable: process.env.NUXT_PUBLIC_SITE_INDEXABLE === 'true' || process.env.NODE_ENV === 'production',
+    indexable: process.env.NUXT_PUBLIC_SITE_INDEXABLE === 'true',
   },
 
   robots: {
@@ -214,7 +214,7 @@ export default defineNuxtConfig({
   },
 
   i18n: {
-    baseUrl: 'https://todovue.blog',
+    baseUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://todovue.blog',
     defaultLocale: 'es',
     langDir: 'locales',
     locales: [
