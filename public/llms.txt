@@ -10,7 +10,7 @@ Primary language support:
 - Home: https://todovue.blog/
 - Blog index: https://todovue.blog/blog/
 - RSS feed: https://todovue.blog/rss.xml
-- UI system: https://ui.todovue.blog/
+<!-- - UI system: https://ui.todovue.blog/ -->
 - Source repository: https://github.com/TODOvue/todo-vue
 
 ## What This Site Covers

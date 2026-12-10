@@ -81,12 +81,12 @@ const configMenu = computed(() => ({
       id: 3,
       title: t('menu.series'),
       url: '/series/'
-    },
-    {
-      id: 4,
-      title: t('menu.components'),
-      url: '/components'
     }
+    // , {
+    //   id: 4,
+    //   title: t('menu.components'),
+    //   url: '/components'
+    // }
   ],
   placeholder: t('menu.search.placeholder'),
   titleButton: t('menu.search.button'),
@@ -102,10 +102,10 @@ const getPostUrl = (post: BlogPost): string => {
 }
 
 const handleClickMenu = (menu: MenuSelection): void => {
-  if (typeof menu !== 'string' && menu?.url === '/components') {
-    window.open('https://ui.todovue.blog/', '_self')
-    return
-  }
+  // if (typeof menu !== 'string' && menu?.url === '/components') {
+  //   window.open('https://ui.todovue.blog/', '_self')
+  //   return
+  // }
 
   if (typeof menu === 'string') {
     const query = menu.trim()
@@ -252,7 +252,7 @@ const configFooter = computed(() => ({
         { label: t('footer.navigation.home'), url: '/' },
         { label: t('footer.navigation.blogs'), url: '/blog/' },
         { label: t('footer.navigation.series'), url: '/series/' },
-        { label: t('footer.navigation.components'), url: 'https://ui.todovue.blog' }
+        // { label: t('footer.navigation.components'), url: 'https://ui.todovue.blog' }
       ]
     },
     {
@@ -266,7 +266,7 @@ const configFooter = computed(() => ({
   ],
   version: VERSION_APP,
   legal: [
-    { label: 'TODOvue UI', url: 'https://ui.todovue.blog', },
+    // { label: 'TODOvue UI', url: 'https://ui.todovue.blog', },
     { label: 'CrisDev', url: 'https://cris-dev.com', },
   ],
   copyright: t('footer.copyright', { year: new Date().getFullYear() }),
@@ -347,7 +347,7 @@ useHead({
         description: 'Tu guía completa para aprender Vue.js desde cero hasta nivel avanzado',
         sameAs: [
           'https://github.com/TODOvue',
-          'https://ui.todovue.blog'
+          // 'https://ui.todovue.blog'
         ]
       })
     }

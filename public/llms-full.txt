@@ -5,7 +5,7 @@
 - Canonical site: https://todovue.blog/
 - Blog index: https://todovue.blog/blog/
 - RSS: https://todovue.blog/rss.xml
-- UI system: https://ui.todovue.blog/
+<!-- - UI system: https://ui.todovue.blog/ -->
 - Source code: https://github.com/TODOvue/todo-vue
 
 ## Language Policy
