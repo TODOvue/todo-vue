@@ -1,7 +1,13 @@
-import { readdirSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
+
+const packageInfo = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as {
+  version: string
+}
+const isNetlifyNonProduction = Boolean(process.env.CONTEXT && process.env.CONTEXT !== 'production')
+const appVersion = `v${packageInfo.version}${isNetlifyNonProduction ? '-dev' : ''}`
 
 const blogRoutes = (() => {
   try {
@@ -97,7 +103,7 @@ export default defineNuxtConfig({
         measurementId: process.env.NUXT_PUBLIC_FIREBASE_MEASUREMENT_ID
       },
       siteUrl: process.env.NUXT_PUBLIC_SITE_URL,
-      version: process.env.NUXT_PUBLIC_VERSION_APP
+      version: appVersion
     },
   },
 
