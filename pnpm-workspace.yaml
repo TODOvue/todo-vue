@@ -14,5 +14,8 @@ ignoredBuiltDependencies:
   - sharp
   - unrs-resolver
 
+minimumReleaseAgeExclude:
+  - '@todovue/tv-ui@1.1.0'
+
 onlyBuiltDependencies:
   - better-sqlite3

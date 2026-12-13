@@ -20,14 +20,10 @@ const configHero = computed(() => ({
   description: t('home.hero.description'),
   image: 'https://res.cloudinary.com/dcdfhi8qz/image/upload/v1763663056/uqqtkgp1lg3xdplutpga.png',
   title: t('home.hero.title'),
-  // buttonSecondary: t('home.hero.secondary')
+  buttonSecondary: t('home.hero.secondary')
 }))
 
-const navigateTo = (path: string, isExternal = false): void => {
-  if (isExternal) {
-    window.open(path, '_self')
-    return
-  }
+const navigateTo = (path: string): void => {
   void runNavigation(() => router.push(path))
 }
 
@@ -124,8 +120,8 @@ setPageSeo({
     <TvHero
       :config-hero="configHero"
       @click-button="navigateTo('/blog/')"
+      @click-secondary-button="openInNewTab('https://ui.todovue.blog')"
     />
-    <!-- @click-secondary-button="navigateTo('https://ui.todovue.blog', true)" -->
 
     <div class="container-main">
       <div class="mb-8 mt-12">

@@ -1,4 +1,5 @@
 import type { ComputedRef, DeepReadonly, Ref } from 'vue'
+import type { BreadcrumbItem } from './views'
 
 export type BlogTag = string | { tag?: string; color?: string }
 
@@ -125,8 +126,6 @@ export type SeriesItem = {
   latestDate: number
   firstOrder: number
 }
-
-export type BreadcrumbItem = { label: string; href: string }
 
 export type GenerateArticleSchemaOptions = {
   title: string

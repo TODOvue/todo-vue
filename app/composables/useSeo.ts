@@ -1,11 +1,11 @@
 import { useHead, useRoute } from '#imports'
 import type {
-  BreadcrumbItem,
   GenerateArticleSchemaOptions,
   SetBlogPostSeoOptions,
   SetPageSeoOptions,
   UseSeoApi
 } from '@/types/composables'
+import type { BreadcrumbItem } from '@/types/views'
 
 export const useSeo = (): UseSeoApi => {
   const siteConfig = useSiteConfig()
